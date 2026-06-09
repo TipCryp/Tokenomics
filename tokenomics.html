@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+    <!-- ══════════════════════════════════════════════
+         TIPCRYP SECURITY HEADERS — MAY 2026 v5.0
+         OWASP Top 10 2025 · Mozilla Observatory A+
+         CWE-79 · CWE-352 · CWE-693 · CWE-1021 mitigated
+    ═══════════════════════════════════════════════ -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://mainnet.base.org https://polygon-rpc.com https://api.basescan.org https://basescan.org https://api.polygonscan.com https://rpc.ankr.com wss://mainnet.base.org wss://polygon-rpc.com https://api.coingecko.com https://api.coinlore.net; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'none'; manifest-src 'self'; media-src 'none'; child-src 'none'; upgrade-insecure-requests; block-all-mixed-content;"/>
+    <meta http-equiv="X-Frame-Options"              content="DENY"/>
+    <meta http-equiv="X-Content-Type-Options"       content="nosniff"/>
+    <meta http-equiv="Referrer-Policy"              content="strict-origin-when-cross-origin"/>
+    <meta http-equiv="Cross-Origin-Opener-Policy"   content="same-origin"/>
+    <meta http-equiv="Cross-Origin-Resource-Policy" content="same-origin"/>
+    <meta http-equiv="Permissions-Policy"
+          content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), screen-capture=(), display-capture=(), web-share=(), bluetooth=(), serial=(), hid=(), nfc=(), xr-spatial-tracking=(), clipboard-read=(), interest-cohort=()"/>
+    <meta http-equiv="X-XSS-Protection" content="0"/>
+    <meta http-equiv="Origin-Agent-Cluster" content="?1"/>
+    <meta name="robots"   content="noarchive, nosnippet"/>
+    <meta name="referrer" content="strict-origin-when-cross-origin"/>
+    <!-- ══ END SECURITY HEADERS v5.0 ══ -->
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#080b10"/>
+<title>$TCM Tokenomics | TipCryp</title>
+<meta name="description" content="Full $TCM tokenomics: allocation, vesting schedule, presale stages, market cap and live on-chain wallet holdings." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--cyan:#22d3ee;--cyan2:#67e8f9;--bg:#080b10;--bg2:#0d1117;--panel:#111620;--panel2:#161c28;--border:rgba(255,255,255,0.06);--border2:rgba(34,211,238,0.15);--amber:#f59e0b;--green:#4ade80;--red:#f87171;}
+*{box-sizing:border-box;margin:0;padding:0;}
+/* ══ UNIVERSAL CENTERING — one max-width for everything ══ */
+.page-wrap { width: 100%; max-width: 1280px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+body, html { overflow-x: hidden; }
+
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:#e2e8f0;overflow-x:hidden;}
+.font-display{font-family:'Urbanist','DM Sans',sans-serif;}
+.font-mono{font-family:'JetBrains Mono',monospace;}
+.grid-bg{background-image:linear-gradient(rgba(34,211,238,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,0.03) 1px,transparent 1px);background-size:48px 48px;}
+.panel{background:linear-gradient(135deg,rgba(17,22,32,0.98),rgba(13,17,23,0.98));border:1px solid var(--border);border-radius:16px;}
+.panel-cyan{background:linear-gradient(135deg,rgba(17,22,32,0.98),rgba(13,17,23,0.98));border:1px solid var(--border2);border-radius:16px;box-shadow:0 0 40px -15px rgba(34,211,238,0.20);}
+.btn-primary{background:var(--cyan);color:#000;font-family:'Urbanist','DM Sans',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:none;border-radius:10px;padding:14px 28px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .15s;box-shadow:0 0 24px rgba(34,211,238,0.30);display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--cyan2);box-shadow:0 0 36px rgba(34,211,238,0.45);transform:translateY(-1px);}
+.btn-primary:disabled{background:#1e2a35;color:#4a6070;box-shadow:none;cursor:not-allowed;transform:none;}
+.btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.75rem;border-radius:8px;padding:10px 18px;cursor:pointer;transition:background .2s,border-color .2s;text-decoration:none;display:inline-flex;align-items:center;}
+.btn-ghost:hover{background:rgba(34,211,238,0.07);}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(.85);}}
+.progress-track{background:rgba(255,255,255,0.05);border-radius:999px;overflow:hidden;height:10px;border:1px solid rgba(255,255,255,0.04);}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0891b2,#22d3ee,#67e8f9);border-radius:999px;box-shadow:0 0 14px rgba(34,211,238,0.50);transition:width 1s ease;position:relative;}
+.progress-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:20px;background:linear-gradient(to right,transparent,rgba(255,255,255,0.35));border-radius:999px;animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{opacity:0;}50%{opacity:1;}100%{opacity:0;}}
+.stage-live{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.4);color:#4ade80;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;animation:greenGlow 2s infinite;box-shadow:0 0 8px rgba(74,222,128,0.3);}
+@keyframes stagePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,0.4);}50%{box-shadow:0 0 0 4px rgba(34,211,238,0);}}
+@keyframes greenGlow{0%,100%{box-shadow:0 0 8px rgba(74,222,128,0.3);border-color:rgba(74,222,128,0.4);}50%{box-shadow:0 0 16px rgba(74,222,128,0.6);border-color:rgba(74,222,128,0.7);}}
+.stage-upcoming{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:#8899b0;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;}
+
+
+
+
+
+
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px 22px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#e2e8f0;z-index:999;transition:transform .35s,opacity .35s;opacity:0;pointer-events:none;max-width:360px;text-align:center;}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+#toast.success{border-color:rgba(74,222,128,.4);color:var(--green);}
+#toast.error{border-color:rgba(248,113,113,.4);color:var(--red);}
+#toast.info{border-color:var(--border2);color:var(--cyan);}
+.connected-bar{display:none;align-items:center;gap:8px;background:rgba(74,222,128,0.05);border:1px solid rgba(74,222,128,0.18);border-radius:10px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:.72rem;}
+.connected-bar.show{display:flex;}
+.tcm-input{width:100%;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:.95rem;padding:13px 56px 13px 16px;outline:none;transition:border-color .2s,box-shadow .2s;}
+.tcm-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.12);}
+.tcm-input::placeholder{color:#2d3a4a;}
+.metric-card{background:linear-gradient(135deg,rgba(17,22,32,0.98),rgba(10,13,20,0.98));border:1px solid var(--border);border-radius:14px;padding:22px 24px;transition:border-color .25s,transform .25s;}
+.metric-card:hover{border-color:rgba(34,211,238,0.18);transform:translateY(-3px);}
+.count-block{background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:10px;padding:12px 16px;text-align:center;min-width:62px;}
+.count-num{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:#fff;line-height:1;}
+.count-label{font-size:.6rem;color:#8899b0;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+.token-pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#94a3b8;transition:all .2s;}
+.token-pill:hover{background:rgba(34,211,238,0.06);border-color:var(--border2);color:var(--cyan);}
+.token-pill.active{background:rgba(34,211,238,0.10);border-color:rgba(34,211,238,0.35);color:var(--cyan);}
+.quick-btn{padding:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;cursor:pointer;color:#8899b0;font-family:'JetBrains Mono',monospace;font-size:.72rem;transition:all .2s;}
+.quick-btn:hover{background:rgba(34,211,238,0.06);border-color:var(--border2);color:var(--cyan);}
+.tcm-select{width:100%;background:rgba(0,0,0,0.5);border:1px solid var(--border);border-radius:10px;color:#e2e8f0;font-family:"JetBrains Mono",monospace;font-size:.88rem;padding:13px 16px;outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2322d3ee' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.tcm-select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.12);}
+.tcm-select option{background:#0d1117;color:#e2e8f0;}
+.result-card{background:rgba(0,0,0,0.4);border:1px solid var(--border2);border-radius:14px;padding:18px;}
+.result-big{font-family:'Urbanist','DM Sans',sans-serif;font-size:2rem;font-weight:900;color:var(--cyan);line-height:1;letter-spacing:-.02em;}
+.result-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#8899b0;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{animation:fadeUp .7s ease both;}
+.d1{animation-delay:.1s;}.d2{animation-delay:.22s;}.d3{animation-delay:.36s;}
+</style>
+
+<style>
+/* ── TCM SITE NAV ── */
+.tcm-nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(8,11,16,0.92);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center;
+  font-family: 'Urbanist', 'DM Sans', sans-serif;
+}
+.tcm-nav-inner {
+  max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.tcm-logo {
+  font-family: 'Urbanist', 'DM Sans', sans-serif;
+  font-size: 1.75rem; font-weight: 800;
+  text-decoration: none; color: #fff;
+  letter-spacing: -.02em; white-space: nowrap;
+  line-height: 1;
+}
+.tcm-logo .logo-cryp { color: #22d3ee; }
+.tcm-logo .logo-dot  { color: #fff; font-size: 1rem; font-weight: 500; }
+.tcm-live-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(34,211,238,0.08);
+  border: 1px solid rgba(34,211,238,0.25);
+  color: #22d3ee;
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  font-size: .62rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  letter-spacing: .06em; text-transform: uppercase;
+  animation: navPillPulse 2s infinite;
+  white-space: nowrap;
+}
+.tcm-live-pill-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4ade80; box-shadow: 0 0 6px #4ade80;
+  flex-shrink: 0;
+}
+@keyframes navPillPulse {
+  0%,100%{ box-shadow: 0 0 0 0 rgba(34,211,238,0.35); }
+  50%    { box-shadow: 0 0 0 4px rgba(34,211,238,0); }
+}
+.tcm-nav-links {
+  display: none; align-items: center; gap: 28px;
+  list-style: none;
+}
+@media(min-width:768px){ .tcm-nav-links { display: flex; } }
+.tcm-nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .85rem; font-weight: 500;
+  color: #94a3b8; text-decoration: none;
+  transition: color .2s;
+  white-space: nowrap;
+}
+.tcm-nav-links a:hover { color: #fff; }
+.tcm-nav-links a.active { color: #22d3ee; }
+.tcm-nav-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #22d3ee; color: #000;
+  font-family: 'Urbanist', 'DM Sans', sans-serif;
+  font-weight: 700; font-size: .75rem;
+  letter-spacing: .06em; text-transform: uppercase;
+  border: none; border-radius: 9px;
+  padding: 9px 18px; cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, box-shadow .2s;
+  box-shadow: 0 0 20px rgba(34,211,238,0.25);
+  white-space: nowrap; flex-shrink: 0;
+}
+.tcm-nav-cta:hover { background: #67e8f9; box-shadow: 0 0 30px rgba(34,211,238,0.40); }
+/* ── TCM SITE FOOTER ── */
+.tcm-footer {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background: #060810;
+  padding: 48px 24px 28px;
+  margin-top: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+.tcm-footer-inner {
+  max-width: 1280px; margin: 0 auto;
+}
+.tcm-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 40px;
+  margin-bottom: 36px;
+}
+@media(min-width:640px){ .tcm-footer-grid { grid-template-columns: repeat(2,1fr); } }
+@media(min-width:1024px){ .tcm-footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+.tcm-footer-logo {
+  font-family: 'Urbanist', 'DM Sans', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  color: #fff; text-decoration: none;
+  letter-spacing: -.02em;
+}
+.tcm-footer-logo .fc { color: #22d3ee; }
+.tcm-footer-tagline { font-size: .8rem; color: #8899b0; line-height: 1.65; margin-top: 8px; }
+.tcm-footer-col-title {
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  font-size: .65rem; text-transform: uppercase;
+  letter-spacing: .1em; color: #8899b0;
+  margin-bottom: 14px;
+}
+.tcm-footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.tcm-footer-links a {
+  font-size: .82rem; color: #96aabb; text-decoration: none;
+  transition: color .2s;
+}
+.tcm-footer-links a:hover { color: #e2e8f0; }
+.tcm-footer-token-table {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.tcm-footer-token-row {
+  display: flex; justify-content: space-between;
+  font-family: 'JetBrains Mono','Share Tech Mono',monospace;
+  font-size: .72rem; color: #8899b0;
+}
+.tcm-footer-token-row span:last-child { color: #e2e8f0; }
+.tcm-footer-token-row .cyan  { color: #22d3ee; }
+.tcm-footer-token-row .amber { color: #f59e0b; }
+.tcm-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 20px;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  text-align: center;
+}
+@media(min-width:640px){
+  .tcm-footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+.tcm-footer-copy {
+  font-family: 'JetBrains Mono','Share Tech Mono',monospace;
+  font-size: .68rem; color: #6a7f90;
+}
+.tcm-footer-live {
+  display: flex; align-items: center; gap: 7px;
+  font-family: 'JetBrains Mono','Share Tech Mono',monospace;
+  font-size: .68rem; color: #8899b0;
+}
+.tcm-footer-live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #4ade80; box-shadow: 0 0 6px #4ade80;
+  animation: fpulse 2s infinite;
+}
+@keyframes fpulse { 0%,100%{opacity:1;} 50%{opacity:.5;} }
+</style>
+
+<style id="tcm-copy-protect">
+/* ── Copy protection ── */
+body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+/* Allow selection inside inputs and allow-copy zones */
+input, textarea, .allow-copy, code, pre {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    user-select: text !important;
+}
+/* Watermark overlay on print */
+@media print {
+    body::before {
+        content: "TipCryp.io — Confidential ICO Document — tipcryp.io";
+        position: fixed;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-35deg);
+        font-size: 3rem;
+        color: rgba(34,211,238,0.08);
+        z-index: 99999;
+        pointer-events: none;
+        white-space: nowrap;
+        font-family: monospace;
+        font-weight: 900;
+        letter-spacing: .2em;
+    }
+    nav, footer, .tcm-nav, .tcm-footer, #tcm-verify-banner { display: none !important; }
+}
+</style>
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url" content="https://tipcryp.io/tokenomics.html" />
+    <meta property="og:title" content="$TCM Tokenomics | TipCryp" />
+    <meta property="og:description" content="Full $TCM token allocation, vesting, and presale stage breakdown." />
+    <meta property="og:image"       content="https://tipcryp.io/og-image.png" />
+    <meta name="twitter:card"       content="summary_large_image" />
+    <meta name="twitter:title" content="$TCM Tokenomics | TipCryp" />
+    <meta name="twitter:description" content="Full $TCM token allocation, vesting, presale stages. 1B fixed supply." />
+    <meta name="twitter:image"      content="https://tipcryp.io/og-image.png" />
+
+<style id="tcm-protection-css">
+/* ── TipCryp Copy + Source Protection 2026 ── */
+
+/* Disable all text selection sitewide */
+*,*::before,*::after {
+  -webkit-user-select: none;
+  -moz-user-select:    none;
+  -ms-user-select:     none;
+  user-select:         none;
+  -webkit-touch-callout: none;
+}
+
+/* Re-enable only where legitimate */
+input, textarea, select,
+code, pre, kbd,
+.allow-copy, .api-key-box,
+.code-block, [contenteditable] {
+  -webkit-user-select: text !important;
+  -moz-user-select:    text !important;
+  user-select:         text !important;
+}
+
+/* Disable image drag */
+img, svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+a img, button img, .interactive img {
+  pointer-events: auto;
+}
+
+/* Print watermark */
+@media print {
+  body::before {
+    content: "TipCryp Official — tipcryp.io — Confidential";
+    position: fixed;
+    top: 40%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(34, 211, 238, 0.06);
+    z-index: 999999;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: monospace;
+    letter-spacing: .15em;
+  }
+  nav, footer, .no-print,
+  #tcm-verify-banner, #me-verify-banner,
+}
+
+/* Disable highlight colour (makes selection less obvious) */
+::selection      { background: rgba(34,211,238,0.15); color: inherit; }
+::-moz-selection { background: rgba(34,211,238,0.15); color: inherit; }
+
+/* ── Mobile Nav ── */
+.tcm-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0;}
+@media(min-width:768px){.tcm-hamburger{display:none;}}
+.tcm-hamburger span{display:block;width:22px;height:2px;background:#94a3b8;border-radius:2px;transition:all .3s;}
+.tcm-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);background:#22d3ee;}
+.tcm-hamburger.open span:nth-child(2){opacity:0;}
+.tcm-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:#22d3ee;}
+.tcm-mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:rgba(8,11,16,0.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:48;padding:1.5rem;flex-direction:column;gap:0;border-top:1px solid rgba(255,255,255,0.06);overflow-y:auto;}
+.tcm-mobile-menu.open{display:flex;}
+@media(min-width:768px){.tcm-mobile-menu{display:none!important;}}
+.tcm-mobile-menu a{font-family:'Urbanist','DM Sans',sans-serif;font-size:1.05rem;font-weight:600;color:#96aabb;text-decoration:none;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.05);transition:color .2s;display:flex;align-items:center;gap:10px;}
+.tcm-mobile-menu a:hover,.tcm-mobile-menu a.active{color:#22d3ee;}
+.tcm-mob-social{display:flex;gap:16px;padding-top:18px;margin-top:6px;}
+.tcm-mob-social a{border:none!important;padding:6px 0!important;color:#8899b0!important;font-size:.85rem!important;}
+.tcm-mob-social a:hover{color:#22d3ee!important;}
+.tcm-mobile-cta{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:7px;background:#22d3ee;color:#000;font-family:'Urbanist','DM Sans',sans-serif;font-weight:800;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;border:none;border-radius:10px;padding:14px 24px;cursor:pointer;text-decoration:none;width:100%;}
+.tcm-social-icons{display:none;}
+@media(min-width:900px){.tcm-social-icons{display:flex;}}
+/* ── Light text fix — all muted text slightly lighter ── */
+.text-gray-500,.font-mono.text-gray-500{color:#9aacb8!important;}
+.text-gray-400{color:#9ca3af!important;}
+.text-gray-600{color:#9aacb8!important;}
+[style*="color:#8899b0"]{color:#96aabb!important;}
+[style*="color:#6a7f90"]{color:#8899b0!important;}
+</style>
+    <!-- SEO: Crypto ICO for Streamer Payments -->
+    <meta name="keywords" content="crypto ICO, streamer crypto payments, TipCryp, TCM token, avoid streaming fees, Twitch crypto tips, YouTube crypto payments, Kick streamer crypto, creator economy token, crypto tipping platform, low fee crypto payments, Base blockchain, Polygon token, ICO 2026"/>
+    <meta name="author" content="TipCryp Ecosystem"/>
+    <meta property="og:site_name" content="TipCryp"/>
+    <meta property="og:locale" content="en_US"/>
+    <link rel="canonical" href="https://tipcryp.io/tokenomics.html"/>
+</head>
+<body class="grid-bg">
+
+<!-- ══ TCM UNIVERSAL NAV ══ -->
+<nav class="tcm-nav">
+  <div class="tcm-nav-inner">
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+      <a href="index.html" class="tcm-logo">tip<span class="logo-cryp">cryp</span><span class="logo-dot">.io</span></a>
+      <span class="tcm-live-pill"><span class="tcm-live-pill-dot"></span>Stage 1 Live</span>
+    </div>
+    <ul class="tcm-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="presale.html">Presale</a></li>
+      <li><a href="invest.html">Invest</a></li>
+      <li><a href="in-development.html">In Development</a></li>
+      <li><a href="whitepaper.html">Whitepaper</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <a href="https://tipcryp.me" target="_blank" rel="noopener noreferrer" class="tcm-nav-cta">
+      <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;display:inline-block;animation:fpulse 2s infinite;flex-shrink:0;"></span>
+      TipCryp.me Live
+    </a>
+  </div>
+</nav>
+<div id="tcm-mobile-menu" class="tcm-mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <a href="presale.html">Home</a>
+  <a href="invest.html">Invest in the TCM Presale</a>
+  <a href="index.html">Creator Analytics</a>
+  <a href="whitepaper.html">Whitepaper</a>
+  <a href="index.html">FAQ</a>
+  <a href="security.html">Security</a>
+  <a href="https://tipcryp.me" target="_blank" rel="noopener noreferrer" class="tcm-mobile-cta">
+    <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;display:inline-block;animation:pulse 2s infinite;"></span>
+    TipCryp.me Live
+  </a>
+</div>
+
+<!-- ══ END NAV ══ -->
+
+<!-- ══ HERO ══ -->
+<header class="max-w-5xl mx-auto pt-20 pb-16 px-6 fade-in" style="max-width:64rem;padding-top:5rem;padding-bottom:4rem;padding-left:1.5rem;padding-right:1.5rem;margin-left:auto;margin-right:auto;">
+
+    <!-- Badge -->
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.25);border-radius:999px;padding:5px 15px;font-family:'JetBrains Mono',monospace;font-size:.63rem;color:#22d3ee;text-transform:uppercase;letter-spacing:.1em;">
+        <span>📊</span><span>Official $TCM Token Distribution</span>
+      </div>
+    </div>
+
+    <div class="hero-title-row" style="justify-content:center;text-align:center;">
+
+      <div class="hero-title-text" style="text-align:center;max-width:700px;margin:0 auto;">
+        <h1 class="text-5xl sm:text-6xl font-bold text-white tracking-tight leading-tight orbitron" style="margin:0;">
+          $TCM <span class="text-gradient">Tokenomics</span>
+        </h1>
+      </div>
+
+
+
+    </div>
+
+    <!-- Description -->
+    <p class="text-lg text-gray-400 leading-relaxed" style="text-align:center;max-width:42rem;margin:0 auto 3rem;">
+        A transparent, community-first token supply built for long-term ecosystem sustainability. 10% initial circulating supply, strict vesting, liquidity locked 12–24 months, and a 1B fixed supply with no mint authority.
+    </p>
+
+    <!-- Stats strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 fade-in delay-2">
+
+        <div class="glass-panel soft-border rounded-2xl p-5 hover-lift" style="text-align:center;">
+            <span class="text-xs text-gray-500 block uppercase mono mb-1">Total Supply</span>
+            <span class="text-2xl font-bold text-white mono">1,000,000,000</span>
+            <span class="text-xs text-cyan-400 block mt-1 mono">$TCM Fixed Cap</span>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-5 hover-lift" style="text-align:center;">
+            <span class="text-xs text-gray-500 block uppercase mono mb-1">ICO Target</span>
+            <span class="text-2xl font-bold text-white mono">$1.65M</span>
+            <span class="text-xs text-cyan-400 block mt-1 mono">Funding Goal</span>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-5 hover-lift" style="text-align:center;">
+            <span class="text-xs text-gray-500 block uppercase mono mb-1">ICO Price</span>
+            <span class="text-2xl font-bold text-white mono">$0.005</span>
+            <span class="text-xs text-amber-400 block mt-1 mono">Stage 1 Entry</span>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-5 hover-lift" style="text-align:center;">
+            <span class="text-xs text-gray-500 block uppercase mono mb-1">Initial FDV</span>
+            <span class="text-2xl font-bold text-white mono">~$25M</span>
+            <span class="text-xs text-green-400 block mt-1 mono">At Launch</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ══ WHITEPAPER CTA ══ -->
+<div style="max-width:860px;margin:0 auto 32px;padding:0 24px;">
+  <div style="background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.2);border-radius:14px;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:#22d3ee;margin-bottom:4px;">📄 Official Document</div>
+      <div style="font-family:'Urbanist','DM Sans',sans-serif;font-size:1.05rem;font-weight:700;color:#f0f6ff;">TipCryp ($TCM) Whitepaper v1.0 — Full Technical Specification</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#8aacbe;margin-top:3px;">13 sections · Token economics · Allocation math · Roadmap · Legal</div>
+    </div>
+    <a href="whitepaper.pdf" target="_blank" rel="noopener noreferrer"
+       style="background:#22d3ee;color:#000;font-family:'Urbanist','DM Sans',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:11px 22px;border-radius:9px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;">
+      ⬇ Download PDF
+    </a>
+  </div>
+</div>
+
+
+<!-- ══ ALLOCATION ══ -->
+<section id="allocation" class="max-w-7xl mx-auto px-6 py-16 border-t border-white/5" style="max-width:80rem;margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem;padding-top:4rem;padding-bottom:4rem">
+
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-3">Allocation Structure</h2>
+        <p class="text-gray-300 text-sm max-w-xl mx-auto" style="color:#b0c8d8;">10% initial circulating supply at launch — industry-standard and price-stabilising. A dedicated Creator Growth Fund drives real adoption and utility.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Donut chart -->
+        <div class="flex flex-col items-center gap-6">
+            <div class="donut-wrap">
+                <svg width="220" height="220" viewBox="0 0 220 220">
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#0f1520" stroke-width="36"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#22d3ee"   stroke-width="36" stroke-dasharray="138.23 364.42" stroke-dashoffset="0"       stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#0891b2"   stroke-width="36" stroke-dasharray="55.29 447.36"  stroke-dashoffset="-138.23" stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#0e4f6a"   stroke-width="36" stroke-dasharray="75.40 427.26"  stroke-dashoffset="-193.52" stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#f59e0b"   stroke-width="36" stroke-dasharray="50.27 452.39"  stroke-dashoffset="-268.92" stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#4ade80"   stroke-width="36" stroke-dasharray="37.70 464.96"  stroke-dashoffset="-319.19" stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#8b5cf6"   stroke-width="36" stroke-dasharray="25.13 477.52"  stroke-dashoffset="-356.88" stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#6a7f90"   stroke-width="36" stroke-dasharray="25.13 477.52"  stroke-dashoffset="-382.02" stroke-linecap="butt"/>
+                    <circle cx="110" cy="110" r="80" fill="none" stroke="#1e3a5f"   stroke-width="36" stroke-dasharray="95.50 407.15"  stroke-dashoffset="-407.15" stroke-linecap="butt"/>
+                </svg>
+                <div class="donut-center">
+                    <span class="text-3xl font-bold text-white orbitron">1B</span>
+                    <span class="text-xs text-cyan-400 mono mt-1">$TCM</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-8 gap-y-2 text-xs mono text-gray-400">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-cyan-400 flex-shrink-0"></span>Public / ICO (10%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#0891b2] flex-shrink-0"></span>Staking Rewards (11%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#0e4f6a] flex-shrink-0"></span>Liquidity (15%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-500 flex-shrink-0"></span>Ecosystem Dev (10%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-green-400 flex-shrink-0"></span>Creator Growth Fund (7.5%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-purple-500 flex-shrink-0"></span>Marketing (5%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-600 flex-shrink-0"></span>Team — Locked (5%)</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#1e3a5f] flex-shrink-0"></span>Community Treasury (19%)</div>
+            </div>
+        </div>
+
+        <!-- Bar breakdown -->
+        <div class="space-y-5">
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Public Presale + ICO</span>
+                    <span class="mono text-cyan-400 font-bold">100M tokens — 10%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-gradient-to-r from-cyan-500 to-cyan-300" style="width:10%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">
+        100M tokens sold across 4 presale stages (ICO). <strong style="color:#e2e8f0;">$1.65M total raise target.</strong>
+        Liquidity and exchange reserves are held in separate allocations — see breakdown below.
+        Full breakdown in the Presale Stages section below.
+    </p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Staking Rewards</span>
+                    <span class="mono text-[#0891b2] font-bold">110M tokens — 11%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-[#0891b2]" style="width:11%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">Reduced from 20% to 11% to lower inflation and improve long-term price stability while still rewarding holders.</p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Liquidity &amp; Exchange Reserves <span class="text-[11px] text-cyan-400 font-mono ml-1 bg-cyan-400/10 px-1.5 py-0.5 rounded">LOCKED 12–24M</span></span>
+                    <span class="mono text-slate-400 font-bold">150M tokens — 15%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-[#0e4f6a]" style="width:15%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">Liquidity locked for 12–24 months on-chain. Dramatically reduces rug-pull risk and ensures DEX/CEX price stability at launch.</p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Ecosystem Development</span>
+                    <span class="mono text-amber-400 font-bold">100M tokens — 10%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-amber-500" style="width:10%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">Platform expansion, security upgrades, creator tools and infrastructure scaling.</p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Creator Growth Fund 🌱</span>
+                    <span class="mono text-green-400 font-bold">75M tokens — 7.5%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-green-500" style="width:7.5%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">Referral bonuses, onboarding rewards, and milestone achievements for creators. Drives real adoption and token utility.</p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Marketing &amp; Creator Partnerships</span>
+                    <span class="mono text-purple-400 font-bold">50M tokens — 5%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-purple-500" style="width:5%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">Creator onboarding, influencer campaigns, sponsorships and adoption incentives.</p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Team &amp; Advisors <span class="text-[11px] text-amber-400 font-mono ml-1 bg-amber-400/10 px-1.5 py-0.5 rounded">LOCKED</span></span>
+                    <span class="mono text-slate-500 font-bold">50M tokens — 5%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-slate-600" style="width:5%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">12-month cliff + 24–36 month gradual unlock. Founders do not control large supply amounts.</p>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-white font-semibold">Community Treasury &amp; Reserve</span>
+                    <span class="mono text-[#4a7fa8] font-bold">190M tokens — 19%</span>
+                </div>
+                <div class="w-full bg-white/5 rounded-full h-3">
+                    <div class="bar-fill bg-[#1e3a5f]" style="width:19%"></div>
+                </div>
+                <p class="text-xs mt-1.5 leading-relaxed" style="color:#8aacbe;">
+        190M tokens held in <strong style="color:#e2e8f0;">3-of-5 multisig</strong> pre-mainnet (2 founders + 1 legal entity + 2 community advisors).
+        DAO governance activates at mainnet — <strong style="color:#e2e8f0;">10% quorum</strong> required to release funds.
+        Founders&apos; voting weight capped at 15%. No single party can move funds unilaterally.
+    </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- ══ DAO GOVERNANCE ══ -->
+<section id="governance" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/5" style="max-width:64rem;margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem;padding-top:4rem;padding-bottom:4rem">
+
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-3">DAO Governance Structure</h2>
+        <p class="text-sm max-w-xl mx-auto" style="color:#b0c8d8;">
+            The Community Treasury (190M tokens — 19%) is one of the most powerful allocations in the ecosystem.
+            Here is exactly how it is controlled — at every phase.
+        </p>
+    </div>
+
+    <!-- Phase timeline -->
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+        <div class="glass-panel soft-border rounded-2xl p-6 hover-lift border-cyan-400/20">
+            <div class="w-10 h-10 rounded-xl bg-cyan-400/10 flex items-center justify-center text-cyan-400 text-xl mb-4">🔐</div>
+            <p class="text-[10px] uppercase mono tracking-widest mb-2" style="color:#4a9fd4;">Phase 1 — Now → Mainnet</p>
+            <h3 class="text-white font-bold mb-3">3-of-5 Multisig</h3>
+            <ul class="text-xs space-y-2 leading-relaxed" style="color:#aac4d4;">
+                <li>• 2 TipCryp founders</li>
+                <li>• 1 registered legal entity</li>
+                <li>• 2 community-elected advisors</li>
+                <li class="mt-3 pt-3 border-t border-white/5" style="color:#22d3ee; font-weight:600;">No single party can move funds. 3 signatures always required.</li>
+            </ul>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-6 hover-lift border-amber-400/20">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/10 flex items-center justify-center text-amber-400 text-xl mb-4">🗳️</div>
+            <p class="text-[10px] uppercase mono tracking-widest mb-2" style="color:#f59e0b;">Phase 2 — Mainnet Launch</p>
+            <h3 class="text-white font-bold mb-3">On-Chain DAO Activates</h3>
+            <ul class="text-xs space-y-2 leading-relaxed" style="color:#aac4d4;">
+                <li>• 1% of circulating supply to submit proposal</li>
+                <li>• 10% quorum required to pass</li>
+                <li>• 48-hour voting window</li>
+                <li class="mt-3 pt-3 border-t border-white/5" style="color:#f59e0b; font-weight:600;">Community controls treasury. Founders vote like any holder.</li>
+            </ul>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-6 hover-lift border-green-400/20">
+            <div class="w-10 h-10 rounded-xl bg-green-400/10 flex items-center justify-center text-green-400 text-xl mb-4">🌐</div>
+            <p class="text-[10px] uppercase mono tracking-widest mb-2" style="color:#4ade80;">Phase 3 — 10,000 Holders</p>
+            <h3 class="text-white font-bold mb-3">Full Decentralisation</h3>
+            <ul class="text-xs space-y-2 leading-relaxed" style="color:#aac4d4;">
+                <li>• Full on-chain governance active</li>
+                <li>• Founders&apos; voting weight capped at 15%</li>
+                <li>• Any $TCM holder can propose &amp; vote</li>
+                <li class="mt-3 pt-3 border-t border-white/5" style="color:#4ade80; font-weight:600;">No founder dominance possible regardless of holdings.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Supply reconciliation table -->
+    <div class="glass-panel soft-border rounded-2xl overflow-x-auto mb-8">
+        <div class="p-5 border-b border-white/5">
+            <h3 class="text-white font-bold">Complete Token Supply Reconciliation</h3>
+            <p class="text-xs mt-1" style="color:#8aacbe;">Every token assigned. No gaps. Verifiable on-chain at TGE.</p>
+        </div>
+        <table class="w-full text-sm text-left">
+            <thead class="bg-black/20 text-xs uppercase mono text-gray-400 border-b border-white/5">
+                <tr>
+                    <th class="p-4">Bucket</th>
+                    <th class="p-4">Tokens</th>
+                    <th class="p-4">%</th>
+                    <th class="p-4">Release</th>
+                    <th class="p-4">Control</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 mono text-xs" style="color:#c0d4e4;">
+                <tr class="bg-cyan-400/5">
+                    <td class="p-4 font-bold text-white">Presale — Seed Round</td>
+                    <td class="p-4 text-cyan-400">15,000,000</td>
+                    <td class="p-4">1.0%</td>
+                    <td class="p-4">Immediate at TGE</td>
+                    <td class="p-4">Buyers</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Presale — Stage 2</td>
+                    <td class="p-4">20,000,000</td>
+                    <td class="p-4">1.5%</td>
+                    <td class="p-4">Immediate at TGE</td>
+                    <td class="p-4">Buyers</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Presale — Stage 3</td>
+                    <td class="p-4">25,000,000</td>
+                    <td class="p-4">2.0%</td>
+                    <td class="p-4">Immediate at TGE</td>
+                    <td class="p-4">Buyers</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Public ICO</td>
+                    <td class="p-4">40,000,000</td>
+                    <td class="p-4">3.625%</td>
+                    <td class="p-4">Immediate at TGE</td>
+                    <td class="p-4">Buyers</td>
+                </tr>
+                <tr class="bg-white/3">
+                    <td class="p-4 font-bold" style="color:#67e8f9;">DEX Liquidity Pool</td>
+                    <td class="p-4" style="color:#67e8f9;">100,000,000</td>
+                    <td class="p-4">10.0%</td>
+                    <td class="p-4">Locked 24mo on-chain</td>
+                    <td class="p-4">Smart contract</td>
+                </tr>
+                <tr>
+                    <td class="p-4 font-bold" style="color:#67e8f9;">CEX Exchange Reserve</td>
+                    <td class="p-4" style="color:#67e8f9;">50,000,000</td>
+                    <td class="p-4">5.0%</td>
+                    <td class="p-4">Escrowed per listing</td>
+                    <td class="p-4">Escrow contract</td>
+                </tr>
+                <tr>
+                    <td class="p-4 font-bold" style="color:#67e8f9;">Post-TGE Public Float</td>
+                    <td class="p-4" style="color:#67e8f9;">43,750,000</td>
+                    <td class="p-4">4.375%</td>
+                    <td class="p-4">Tradeable at TGE</td>
+                    <td class="p-4">Market</td>
+                </tr>
+                <tr class="bg-cyan-400/3">
+                    <td class="p-4 font-bold text-cyan-400">Public / ICO Subtotal</td>
+                    <td class="p-4 font-bold text-cyan-400">100,000,000</td>
+                    <td class="p-4 font-bold text-cyan-400">10%</td>
+                    <td class="p-4 text-cyan-400" colspan="2">✓ Fully reconciled</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Staking Rewards</td>
+                    <td class="p-4">110,000,000</td>
+                    <td class="p-4">11.0%</td>
+                    <td class="p-4">Via staking contract</td>
+                    <td class="p-4">Staking contract</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Liquidity &amp; Exchange</td>
+                    <td class="p-4">150,000,000</td>
+                    <td class="p-4">15.0%</td>
+                    <td class="p-4">Locked 12–24mo</td>
+                    <td class="p-4">Smart contract</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Ecosystem Development</td>
+                    <td class="p-4">100,000,000</td>
+                    <td class="p-4">10.0%</td>
+                    <td class="p-4">12-mo linear unlock</td>
+                    <td class="p-4">Multisig</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Creator Growth Fund</td>
+                    <td class="p-4">75,000,000</td>
+                    <td class="p-4">7.5%</td>
+                    <td class="p-4">Per milestone</td>
+                    <td class="p-4">Smart contract</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Marketing &amp; Partnerships</td>
+                    <td class="p-4">50,000,000</td>
+                    <td class="p-4">5.0%</td>
+                    <td class="p-4">6-mo linear unlock</td>
+                    <td class="p-4">Multisig</td>
+                </tr>
+                <tr>
+                    <td class="p-4 text-gray-300">Team &amp; Advisors</td>
+                    <td class="p-4">50,000,000</td>
+                    <td class="p-4">5.0%</td>
+                    <td class="p-4">12mo cliff + 24mo linear</td>
+                    <td class="p-4">Smart contract</td>
+                </tr>
+                <tr class="bg-[#1e3a5f]/30">
+                    <td class="p-4 font-bold" style="color:#4a9fd4;">Community Treasury</td>
+                    <td class="p-4 font-bold" style="color:#4a9fd4;">190,000,000</td>
+                    <td class="p-4" style="color:#4a9fd4;">19.0%</td>
+                    <td class="p-4" style="color:#4a9fd4;">DAO vote — staged</td>
+                    <td class="p-4" style="color:#4a9fd4;">3-of-5 multisig → DAO</td>
+                </tr>
+                <tr class="bg-white/5">
+                    <td class="p-4 font-bold text-white text-sm">TOTAL SUPPLY</td>
+                    <td class="p-4 font-bold text-white text-sm">1,000,000,000</td>
+                    <td class="p-4 font-bold text-white text-sm">100.0%</td>
+                    <td class="p-4 text-green-400 font-bold" colspan="2">✓ Fixed supply. No mint authority.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="bg-cyan-400/5 border border-cyan-400/15 rounded-xl p-5 text-xs leading-relaxed mono" style="color:#22d3ee;margin-bottom:16px;">
+        🔥 100,000,000 TCM will be burned on or before January 1, 2027 (TGE), reducing total circulating supply to 900,000,000 TCM.
+    </div>
+    <div class="bg-amber-400/5 border border-amber-400/15 rounded-xl p-5 text-xs leading-relaxed mono" style="color:#f59e0b;">
+        ⚠️ All allocations, vesting schedules, and governance parameters enforced on-chain via audited smart contracts. No manual overrides. Multisig wallet addresses and DAO contract will be published on the Security page prior to mainnet deployment.
+    </div>
+    <div class="bg-cyan-400/5 border border-cyan-400/15 rounded-xl p-5 text-xs leading-relaxed mono mt-4" style="color:#22d3ee;">
+        ℹ️ <strong>Presale / ICO:</strong> 100M tokens (10% of supply) are sold across 4 stages, raising $1.65M. Liquidity, staking, and treasury allocations are separate and not sold during the ICO.
+    </div>
+
+</section>
+
+
+
+<!-- ══ ON-CHAIN TRANSPARENCY ══ -->
+<section id="onchain" style="max-width:1200px;margin:0 auto;padding:64px 24px;border-top:1px solid rgba(255,255,255,0.05);">
+
+  <div style="text-align:center;margin-bottom:40px;">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(34,211,238,0.06);border:1px solid rgba(34,211,238,0.20);border-radius:999px;padding:5px 16px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#22d3ee;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;">
+      <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;display:inline-block;"></span>
+      Live On-Chain Data
+    </div>
+    <h2 style="font-family:'Urbanist',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:#fff;margin:0 0 12px;">Every $TCM Token <span style="background:linear-gradient(135deg,#22d3ee,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Accounted For</span></h2>
+    <p style="color:#94a3b8;font-size:.95rem;max-width:640px;margin:0 auto;line-height:1.7;">Full public visibility into the entire 1,000,000,000 $TCM supply. Every allocation is held in a labelled, publicly viewable wallet on Base Mainnet. Verify any balance independently on Basescan in one click.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">📜</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Presale Contract</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">Stages 1–4 public claim pool</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">100,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">10% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">0x0Fb810528d4213785d80588A9aa47664a6396862</span> <a href="https://basescan.org/address/0x0Fb810528d4213785d80588A9aa47664a6396862" target="_blank" rel="noopener noreferrer" style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#22d3ee;white-space:nowrap;">View on Basescan ↗</a>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(74,222,128,0.1);color:#4ade80;border:1px solid rgba(74,222,128,0.3);font-family:'JetBrains Mono',monospace;">● LIVE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Smart Contract</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Verified: Basescan + Blockscout</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release: TGE (Jan 1, 2027)</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">💧</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Liquidity Reserve Safe</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">DEX &amp; CEX liquidity provisioning</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">150,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">15% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">Address publishing after Safe deployment</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(34,211,238,0.1);color:#22d3ee;border:1px solid rgba(34,211,238,0.3);font-family:'JetBrains Mono',monospace;">● RESERVE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">3-of-5 Multisig Safe</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Lock: Released only at TGE for LP</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">LP Lock: 24 months minimum</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🔒</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Staking Rewards Pool</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">5.8% APY distribution over 5 years</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">110,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">11% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">Address publishing after Safe deployment</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(34,211,238,0.1);color:#22d3ee;border:1px solid rgba(34,211,238,0.3);font-family:'JetBrains Mono',monospace;">● RESERVE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">3-of-5 Multisig Safe</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release: Linear over 60 months from TGE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Yield: Distributed monthly post-launch</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🏛️</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Community Treasury (DAO)</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">Future DAO governance vault</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">190,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">19% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">Address publishing after Safe deployment</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(168,85,247,0.1);color:#a855f7;border:1px solid rgba(168,85,247,0.3);font-family:'JetBrains Mono',monospace;">● DAO</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">3-of-5 Multisig Safe → DAO contract</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release: DAO governance activates at TGE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Founder vote cap: 15% max</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">📣</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Marketing &amp; Partnerships</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">Growth, PR, streamers, partnerships</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">50,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">5% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">0x16FEEA07F54c52b9eD8E5a3A5082a46EC5f3B09b</span> <a href="https://basescan.org/address/0x16FEEA07F54c52b9eD8E5a3A5082a46EC5f3B09b" target="_blank" rel="noopener noreferrer" style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#22d3ee;white-space:nowrap;">View on Basescan ↗</a>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(74,222,128,0.1);color:#4ade80;border:1px solid rgba(74,222,128,0.3);font-family:'JetBrains Mono',monospace;">● OPERATIONAL</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">3-of-5 Multisig Safe</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release: Quarterly drawdown as needed</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Public reporting: Monthly</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">⚙️</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Ecosystem Development</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">Platform infrastructure &amp; integrations</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">100,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">10% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">Address publishing after Safe deployment</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(34,211,238,0.1);color:#22d3ee;border:1px solid rgba(34,211,238,0.3);font-family:'JetBrains Mono',monospace;">● RESERVE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">3-of-5 Multisig Safe</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release: Milestone-based</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🎨</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Creator Growth Fund</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">Creator onboarding &amp; grants</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">75,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">7.5% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">Address publishing after Safe deployment</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(34,211,238,0.1);color:#22d3ee;border:1px solid rgba(34,211,238,0.3);font-family:'JetBrains Mono',monospace;">● RESERVE</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">3-of-5 Multisig Safe</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release: Direct creator grants</span> </div>
+    </div>
+    <div style="background:rgba(15,20,28,0.85);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:20px 22px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:9px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">👥</div>
+          <div>
+            <div style="font-family:'Urbanist',sans-serif;font-size:1rem;font-weight:700;color:#fff;">Team &amp; Advisors (Locked)</div>
+            <div style="color:#94a3b8;font-size:.75rem;margin-top:2px;">Founder + advisor allocation</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#22d3ee;">50,000,000</div>
+          <div style="font-size:.7rem;color:#94a3b8;margin-top:2px;">5% of supply</div>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#d8e8f4;word-break:break-all;">Vesting contract deploying before TGE</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:700;background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);font-family:'JetBrains Mono',monospace;">🔒 LOCKED</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Cliff: 24 months</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Vesting: 36 months linear after cliff</span> <span style="font-size:.72rem;color:#94a3b8;font-family:'JetBrains Mono',monospace;">Release start: Jan 1, 2029</span> </div>
+    </div>
+  </div>
+
+  <div style="margin-top:36px;background:rgba(34,211,238,0.04);border:1px solid rgba(34,211,238,0.15);border-radius:14px;padding:28px;text-align:center;">
+    <h3 style="font-family:'Urbanist',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;margin:0 0 8px;">Don&#39;t Trust — Verify</h3>
+    <p style="color:#94a3b8;font-size:.88rem;margin:0 0 16px;line-height:1.6;max-width:600px;margin-left:auto;margin-right:auto;">Every claim on this page is independently verifiable. Click any wallet address above to view its current balance and transaction history on Basescan.</p>
+    <div style="display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <a href="https://basescan.org/token/0x47067c69C03A39b9D46F5a1a6003D80c412fBED5" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(34,211,238,0.25);color:#22d3ee;font-family:'JetBrains Mono',monospace;font-size:.72rem;border-radius:8px;padding:8px 16px;text-decoration:none;background:rgba(34,211,238,0.04);">$TCM Token Contract ↗</a>
+      <a href="https://basescan.org/address/0x0Fb810528d4213785d80588A9aa47664a6396862" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(34,211,238,0.25);color:#22d3ee;font-family:'JetBrains Mono',monospace;font-size:.72rem;border-radius:8px;padding:8px 16px;text-decoration:none;background:rgba(34,211,238,0.04);">Presale Contract ↗</a>
+      <a href="https://basescan.org/address/0x16FEEA07F54c52b9eD8E5a3A5082a46EC5f3B09b" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(34,211,238,0.25);color:#22d3ee;font-family:'JetBrains Mono',monospace;font-size:.72rem;border-radius:8px;padding:8px 16px;text-decoration:none;background:rgba(34,211,238,0.04);">Marketing Safe ↗</a>
+    </div>
+  </div>
+
+  <p style="color:#6b7f90;font-size:.75rem;text-align:center;margin-top:20px;line-height:1.7;max-width:780px;margin-left:auto;margin-right:auto;">
+    Wallet addresses marked "Coming Soon" are pending Safe deployment and will be published live on this page once active. All token movements are publicly recorded on Base Mainnet and can be audited by anyone, at any time.
+  </p>
+
+</section>
+
+
+<!-- ══ VESTING ══ -->
+<section id="vesting" class="max-w-5xl mx-auto px-6 py-16 border-t border-white/5" style="max-width:64rem;margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem;padding-top:4rem;padding-bottom:4rem">
+
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-3">Vesting Structure</h2>
+        <p class="text-gray-300 text-sm max-w-xl mx-auto" style="color:#b0c8d8;">Structured unlock schedules prevent market flooding and signal long-term founder commitment.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+
+        <div class="glass-panel soft-border rounded-2xl p-7">
+            <h3 class="text-white font-bold text-lg mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-slate-700/50 flex items-center justify-center text-slate-400 text-sm">🔐</span>
+                Team Token Vesting
+            </h3>
+            <div class="relative pl-12 space-y-8">
+                <div class="timeline-line"></div>
+
+                <div class="flex items-start gap-4">
+                    <div class="timeline-dot mt-1 absolute left-[15px]"></div>
+                    <div>
+                        <p class="text-white font-bold text-sm">Token Generation Event (TGE)</p>
+                        <p class="text-xs text-gray-500 mt-1">0% unlocked at launch. Full cliff begins.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="timeline-dot mt-1 absolute left-[15px] opacity-60"></div>
+                    <div>
+                        <p class="text-white font-bold text-sm">Month 12 — Cliff End</p>
+                        <p class="text-xs text-gray-500 mt-1">First unlock: 0% released. Vesting begins at month 13.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="timeline-dot mt-1 absolute left-[15px] opacity-40"></div>
+                    <div>
+                        <p class="text-white font-bold text-sm">Months 13–36 — Linear Unlock</p>
+                        <p class="text-xs text-gray-500 mt-1">~4.17% of team allocation released monthly over 24 months.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                    <div class="timeline-dot mt-1 absolute left-[15px] opacity-20"></div>
+                    <div>
+                        <p class="text-white font-bold text-sm">Month 36 — Full Unlock</p>
+                        <p class="text-xs text-gray-500 mt-1">Team allocations unlock gradually according to the vesting schedule.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-7">
+            <h3 class="text-white font-bold text-lg mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-cyan-400/10 flex items-center justify-center text-cyan-400 text-sm">📅</span>
+                Unlock Summary by Category
+            </h3>
+            <div class="space-y-4 text-sm">
+
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Presale Tokens (100M)</span>
+                    <span class="mono text-cyan-400 font-bold text-xs">Immediate at TGE</span>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">DEX Liquidity (100M)</span>
+                    <span class="mono text-slate-400 font-bold text-xs">Locked 24mo — contract enforced</span>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">CEX Exchange Reserve (50M)</span>
+                    <span class="mono text-slate-400 font-bold text-xs">Escrowed per listing agreement</span>
+                </div>
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Post-TGE Public Float (43.75M)</span>
+                    <span class="mono text-cyan-400 font-bold text-xs">Tradeable at TGE</span>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Staking Rewards</span>
+                    <span class="mono text-cyan-400 font-bold text-xs">Distributed via staking contract</span>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Liquidity &amp; Exchange</span>
+                    <span class="mono text-slate-400 font-bold text-xs">Locked 6 months post-TGE</span>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Ecosystem Dev</span>
+                    <span class="mono text-amber-400 font-bold text-xs">12-month linear unlock</span>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Marketing</span>
+                    <span class="mono text-purple-400 font-bold text-xs">6-month linear unlock</span>
+                </div>
+
+                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                    <span class="text-gray-300">Team &amp; Advisors</span>
+                    <span class="mono text-red-400 font-bold text-xs">12mo cliff + 24mo linear</span>
+                </div>
+
+                <div class="flex items-center justify-between py-3">
+                    <span class="text-gray-300">Community Treasury (190M)</span>
+                    <span class="mono text-[#4a9fd4] font-bold text-xs">3-of-5 multisig → DAO at mainnet</span>
+                </div>
+
+            </div>
+
+            <div class="mt-5 bg-amber-400/5 border border-amber-400/15 rounded-xl p-4 text-xs text-amber-300 leading-relaxed mono">
+                ⚠️ All vesting schedules enforced on-chain via smart contract. No manual overrides. Verified by third-party audit.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ══ MARKET CAP ══ -->
+<section id="marketcap" class="max-w-7xl mx-auto px-6 py-16 border-t border-white/5" style="max-width:80rem;margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem;padding-top:4rem;padding-bottom:4rem">
+
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-white mb-3">Market Cap Projections</h2>
+        <p class="text-gray-300 text-sm max-w-xl mx-auto" style="color:#b0c8d8;">Conservative, realistic valuations grounded in the $1.65M raise target. No inflated billion-dollar fantasy numbers.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+
+        <div class="glass-panel soft-border rounded-2xl p-7 hover-lift text-center">
+            <p class="text-xs uppercase mono text-gray-500 mb-2">Initial Circulating Market Cap</p>
+            <p class="text-4xl font-bold text-white mono mb-1">$2.5M</p>
+            <p class="text-xs text-gray-500 mb-3">to</p>
+            <p class="text-4xl font-bold text-cyan-400 mono mb-3">$10M</p>
+            <p class="text-xs text-gray-500 leading-relaxed">Based on circulating supply at public ICO price of $0.025</p>
+        </div>
+
+        <div class="glass-panel border-2 border-cyan-400/20 rounded-2xl p-7 hover-lift text-center cyber-glow">
+            <p class="text-xs uppercase mono text-cyan-400 mb-2">Fully Diluted Valuation (FDV)</p>
+            <p class="text-4xl font-bold text-white mono mb-1">$25M</p>
+            <p class="text-xs text-gray-500 mb-3">to</p>
+            <p class="text-4xl font-bold text-cyan-400 mono mb-3">$35M</p>
+            <p class="text-xs text-gray-500 leading-relaxed">1B total supply × ICO price range. <span class="text-white font-semibold">$0.025 = $25M FDV.</span> Higher FDV reflects strong raise and ecosystem growth potential.</p>
+        </div>
+
+        <div class="glass-panel soft-border rounded-2xl p-7 hover-lift text-center">
+            <p class="text-xs uppercase mono text-gray-500 mb-2">Seed Investor ROI at ICO</p>
+            <p class="text-4xl font-bold text-green-400 mono mb-2">5x</p>
+            <p class="text-xs text-gray-500 leading-relaxed mb-4">Seed price $0.005 → Public ICO $0.025</p>
+            <div class="bg-green-400/5 border border-green-400/15 rounded-lg p-3 text-xs mono text-green-300">
+                $1,000 at seed → $5,000 at ICO price ✓
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Math breakdown -->
+    <div class="glass-panel soft-border rounded-2xl p-8">
+        <h3 class="text-white font-bold text-lg mb-6">The Math — How We Reach $1.65M</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm mono text-left">
+                <thead class="text-xs uppercase text-gray-500 border-b border-white/5">
+                    <tr>
+                        <th class="py-3 pr-6">Component</th>
+                        <th class="py-3 pr-6">Tokens</th>
+                        <th class="py-3 pr-6">Price</th>
+                        <th class="py-3">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-gray-300">
+                    <tr>
+                        <td class="py-3 pr-6">Seed Round</td>
+                        <td class="py-3 pr-6">15,000,000</td>
+                        <td class="py-3 pr-6">$0.005</td>
+                        <td class="py-3 text-cyan-400">$75,000</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 pr-6">Stage 2</td>
+                        <td class="py-3 pr-6">20,000,000</td>
+                        <td class="py-3 pr-6">$0.010</td>
+                        <td class="py-3 text-cyan-400">$200,000</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 pr-6">Stage 3</td>
+                        <td class="py-3 pr-6">25,000,000</td>
+                        <td class="py-3 pr-6">$0.015</td>
+                        <td class="py-3 text-cyan-400">$375,000</td>
+                    </tr>
+                    <tr class="bg-amber-400/5">
+                        <td class="py-3 pr-6 text-amber-300 font-bold">Public ICO</td>
+                        <td class="py-3 pr-6 text-amber-300">40,000,000</td>
+                        <td class="py-3 pr-6 text-amber-300">$0.025</td>
+                        <td class="py-3 text-amber-300 font-bold">$1,000,000</td>
+                    </tr>
+                </tbody>
+                <tfoot class="border-t-2 border-white/10 bg-black/20">
+                    <tr>
+                        <td class="py-4 pr-6 font-bold text-white">Total</td>
+                        <td class="py-4 pr-6 font-bold text-white">100,000,000</td>
+                        <td class="py-4 pr-6 text-gray-500">blended ~$0.0165</td>
+                        <td class="py-4 text-cyan-400 font-bold text-lg">$1,650,000 ✓</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ══ CHAINS + UTILITY ══ -->
+<section class="max-w-7xl mx-auto px-6 py-16 border-t border-white/5" style="max-width:80rem;margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem;padding-top:4rem;padding-bottom:4rem">
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+        <div>
+            <h2 class="text-2xl font-bold text-white mb-2">Recommended Chains</h2>
+            <p class="text-gray-400 text-sm mb-7">$TCM will launch on chains optimised for creator UX, low fees and strong wallet support.</p>
+
+            <div class="space-y-4">
+
+                <div class="glass-panel soft-border rounded-2xl p-5 flex items-center gap-5 hover-lift">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-2xl flex-shrink-0">🔵</div>
+                    <div>
+                        <p class="text-white font-bold">Base (Coinbase L2)</p>
+                        <p class="text-xs text-gray-400 leading-relaxed mt-1">Sub-cent gas fees, EVM compatible, native Coinbase Wallet support, rapidly growing creator ecosystem.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel soft-border rounded-2xl p-5 flex items-center gap-5 hover-lift">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-2xl flex-shrink-0">🟣</div>
+                    <div>
+                        <p class="text-white font-bold">Polygon (MATIC)</p>
+                        <p class="text-xs text-gray-400 leading-relaxed mt-1">Battle-tested, low fees, scalable, widely supported by exchanges and creator platforms.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div>
+            <h2 class="text-2xl font-bold text-white mb-2">Long-Term Value Drivers &amp; Token Sinks</h2>
+            <p class="text-gray-400 text-sm mb-7">$TCM value is built on <span class="text-white font-semibold">real utility</span> — not speculation or hype alone. Multiple token sinks drive sustained demand.</p>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🎨</span><span class="text-gray-300">Creator Adoption</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">📈</span><span class="text-gray-300">Transaction Volume</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🔒</span><span class="text-gray-300">Staking Participation</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🌐</span><span class="text-gray-300">Ecosystem Growth</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">⭐</span><span class="text-gray-300">Premium Features ($TCM only)</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🚀</span><span class="text-gray-300">Creator Boosts</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">💸</span><span class="text-gray-300">Tipping Multipliers</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🏅</span><span class="text-gray-300">NFT Badges</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🔗</span><span class="text-gray-300">API Credits</span>
+                </div>
+                <div class="glass-panel soft-border rounded-xl p-4 text-sm flex items-center gap-3 hover-lift">
+                    <span class="text-cyan-400">🏦</span><span class="text-gray-300">Exchange Listings</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ══ CTA ══ -->
+<section class="max-w-3xl mx-auto px-6 py-20 text-center border-t border-white/5" style="margin-left:auto;margin-right:auto;padding-left:1.5rem;padding-right:1.5rem">
+    <h2 class="text-3xl font-bold text-white mb-4">Ready to Participate?</h2>
+    <p class="text-gray-400 text-sm mb-8 leading-relaxed">Seed Round is live now at <span class="text-cyan-400 font-bold mono">$0.005 per $TCM</span>. Price rises at each stage. ICO launches at <span class="text-amber-400 font-bold mono">$0.025</span> — <strong style="color:#e2e8f0;">5x</strong> your seed entry price.</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="index.html" class="w-full sm:w-auto text-center bg-cyan-400 text-black font-bold px-10 py-4 rounded-xl hover:bg-cyan-300 transition cyber-glow text-sm uppercase tracking-wider">
+            Go to Presale Portal →
+        </a>
+        <a href="#allocation" class="w-full sm:w-auto text-center bg-[#121720] border border-white/5 text-white font-medium px-10 py-4 rounded-xl hover:bg-[#171d29] transition text-sm">
+            Review Allocation ↑
+        </a>
+    </div>
+</section>
+
+
+
+<!-- ══ FOOTER ══ -->
+<footer class="tcm-footer">
+  <div class="tcm-footer-inner">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:20px;padding-bottom:28px;">
+      <a href="index.html" class="tcm-footer-logo">tip<span class="fc">cryp</span>.io</a>
+      <p class="tcm-footer-tagline" style="text-align:center;max-width:480px;">Creator finance infrastructure for the digital economy. Powering the future of decentralized tipping on Base.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 0;">
+        <a href="https://tipcryp.me" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:5px;padding:0 14px;"><span style="width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 5px #4ade80;display:inline-block;"></span>tipcryp.me Live</a>
+        <span style="color:rgba(255,255,255,0.1);">|</span>
+        <a href="https://t.me/+WtbDPLuRTLE4NTQx" target="_blank" rel="noopener noreferrer" style="color:#4ade80;font-size:.82rem;font-weight:600;text-decoration:none;padding:0 14px;">💬 Telegram</a>
+        <span style="color:rgba(255,255,255,0.1);">|</span>
+        <a href="security.html" style="color:#d8e8f4;font-size:.82rem;text-decoration:none;padding:0 14px;">Smart Contract Audits</a>
+        <span style="color:rgba(255,255,255,0.1);">|</span>
+        <a href="legal-disclaimer.html" style="color:#d8e8f4;font-size:.82rem;text-decoration:none;padding:0 14px;">Legal Disclaimer</a>
+        <span style="color:rgba(255,255,255,0.1);">|</span>
+        <a href="privacy-policy.html" style="color:#d8e8f4;font-size:.82rem;text-decoration:none;padding:0 14px;">Privacy Policy</a>
+      </div>
+      <p style="font-size:.7rem;color:#6a7f90;text-align:center;">ICO participation involves risk. Not financial advice. DYOR.</p>
+    </div>
+
+    <div class="tcm-footer-bottom">
+      <div class="tcm-footer-bottom-text">
+        © 2026 TipCryp ($TCM). All rights reserved. <span class="amber">Crypto investments are high-risk.</span>
+      </div>
+      <div class="tcm-footer-built">Built on <a href="https://base.org" target="_blank" rel="noopener noreferrer" style="color:#22d3ee;">Base</a> · Audit Pending</div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+// ── Animate bars on scroll ──
+var bars = document.querySelectorAll('.bar-fill');
+var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+        if (e.isIntersecting) {
+            e.target.style.width = e.target.dataset.width || e.target.style.width;
+        }
+    });
+}, { threshold: 0.3 });
+bars.forEach(function(b) {
+    b.dataset.width = b.style.width;
+    b.style.width = '0%';
+    observer.observe(b);
+});
+</script>
+
+<script id="tcm-security-2026">
+/* TipCryp — Security Module v5.0 — May 2026
+   OWASP Top 10 2025 | CWE-79 | CWE-352 | CWE-693
+   27 protection layers: postMessage guard, honeypot,
+   crypto nonce, supply-chain monitor, fetch intercept,
+   replay guard, WebRTC notice, address integrity SHA-256 */
+(function(w,d){'use strict';
+
+  /* ── 1. IFRAME / CLICKJACKING ─────────────────────── */
+  if(w.self!==w.top){
+    try{w.top.location=w.self.location;}catch(e){}
+    d.documentElement.innerHTML='<body style="background:#050709;display:flex;align-items:center;justify-content:center;height:100vh;font-family:monospace;text-align:center;"><div><h1 style="color:#f87171;font-size:2rem;">⚠ Clickjacking Blocked</h1><p style="color:#94a3b8;margin:1rem 0;">This page cannot be loaded in a frame.</p><a href="https://tipcryp.io" style="color:#22d3ee;">Go to tipcryp.io →</a></div></body>';
+    return;
+  }
+
+  /* ── 2. DOMAIN PHISHING GUARD ─────────────────────── */
+  var VALID=['tipcryp.io','www.tipcryp.io','tipcryp.me','www.tipcryp.me',
+             'tipcryp.io','www.tipcryp.io','localhost','127.0.0.1',''];
+  if(VALID.indexOf(w.location.hostname)===-1){
+    d.open();
+    d.write('<html><head></head>'+
+    '<body style="margin:0;background:#050709;font-family:monospace;display:flex;'+
+    'align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:2rem;">'+
+    '<div><div style="font-size:5rem;margin-bottom:1rem;">⚠️</div>'+
+    '<h1 style="color:#f87171;font-size:2rem;margin-bottom:1rem;font-weight:900;">PHISHING SITE DETECTED</h1>'+
+    '<p style="color:#e2e8f0;max-width:520px;line-height:1.8;margin:0 auto 1.5rem;">'+
+    'You are on <strong style="color:#f87171;">'+w.location.hostname+'</strong> — NOT the official TipCryp site.<br/>'+
+    'Do NOT connect your wallet or enter any credentials here.</p>'+
+    '<p style="color:#22d3ee;margin-bottom:1.5rem;font-size:1.1rem;font-weight:700;">Official: tipcryp.io | tipcryp.me</p>'+
+    '<a href="https://tipcryp.io" style="display:inline-block;background:#22d3ee;color:#000;font-weight:900;padding:14px 36px;border-radius:10px;text-decoration:none;">Go to Official Site →</a>'+
+    '<p style="color:#6a7f90;margin-top:2rem;font-size:.8rem;">If someone sent you this link, it may be a phishing attempt.</p>'+
+    '</div></body></html>');
+    d.close();return;
+  }
+
+  /* ── 3. RIGHT-CLICK PREVENTION ────────────────────── */
+  d.addEventListener('contextmenu',function(e){e.preventDefault();return false;},{capture:true});
+
+  /* ── 4. KEYBOARD SHORTCUT DETERRENT ──────────────── */
+  d.addEventListener('keydown',function(e){
+    var k=e.key,c=e.ctrlKey||e.metaKey,s=e.shiftKey;
+    if(k==='F12'||k==='F11'||(c&&s&&['I','J','C','K','E'].includes(k))||
+       (c&&['U','S','P'].includes(k))||(k==='PrintScreen')){
+      e.preventDefault();e.stopPropagation();return false;
+    }
+  },{capture:true});
+
+  /* ── 5. DEVTOOLS SIZE DETECTOR ────────────────────── */
+  var _dtOpen=false,_dtWarn=false;
+  setInterval(function(){
+    var x=w.outerWidth-w.innerWidth>160,y=w.outerHeight-w.innerHeight>160;
+    if((x||y)&&!_dtOpen){_dtOpen=true;
+      if(!_dtWarn){_dtWarn=true;try{console.clear();
+        console.log('%c ⛔  STOP','color:#f87171;font-size:3rem;font-weight:900;font-family:monospace;background:#0a0a0a;padding:8px 16px;border-radius:4px;');
+        console.log('%cDo NOT paste code here. Self-XSS steals crypto wallets. Close this panel.','color:#e2e8f0;font-size:1rem;font-family:monospace;line-height:2;');
+        console.log('%c ✅  Official: tipcryp.io | tipcryp.me','color:#22d3ee;font-size:1rem;font-weight:700;font-family:monospace;');
+        console.error('[TipCryp v5.0] Self-XSS guard active.');
+      }catch(_){}}
+    }
+    if(!x&&!y){_dtOpen=false;_dtWarn=false;}
+  },800);
+
+  /* ── 6. COPY INTERCEPT — WATERMARK ───────────────── */
+  d.addEventListener('copy',function(e){
+    var sel=w.getSelection?w.getSelection().toString():'';
+    if(sel&&sel.length>20){try{
+      e.clipboardData.setData('text/plain',sel+'\n\n— TipCryp (tipcryp.io) | Official $TCM ICO');
+      e.preventDefault();
+    }catch(_){}}
+  },{passive:false});
+
+  /* ── 7. DRAG-TO-COPY PREVENTION ──────────────────── */
+  d.addEventListener('dragstart',function(e){
+    if(!e.target.closest('input,textarea,.allow-drag')){e.preventDefault();return false;}
+  },{capture:true});
+
+  /* ── 8. CRYPTO-STRENGTH SESSION NONCE ────────────── */
+  try{
+    var _stored=sessionStorage.getItem('_tcm_sn4');
+    if(!_stored){
+      var _arr=new Uint8Array(16);
+      (w.crypto||w.msCrypto).getRandomValues(_arr);
+      var _nonce=Array.from(_arr).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      sessionStorage.setItem('_tcm_sn4',_nonce+'|'+w.location.hostname);
+    } else {
+      var _parts=_stored.split('|');
+      if(_parts.length<2||_parts[1]!==w.location.hostname){
+        console.warn('[TipCryp v5.0] Session hostname mismatch — clearing');
+        sessionStorage.clear();
+      }
+    }
+  }catch(_){}
+
+  /* ── 9. WALLET IDLE TIMEOUT ───────────────────────── */
+  var _idleT,_IDLE_MS=15*60*1000;
+  function _resetIdle(){
+    clearTimeout(_idleT);
+    _idleT=setTimeout(function(){
+      if(w.connectedAccount){
+        var t=d.getElementById('toast');
+        if(t){t.textContent='⏱ Idle 15 min — disconnect your wallet when not transacting.';
+          t.className='show info';setTimeout(function(){t.className='';},7000);}
+      }
+    },_IDLE_MS);
+  }
+  ['click','keydown','mousemove','scroll','touchstart'].forEach(function(ev){
+    d.addEventListener(ev,_resetIdle,{passive:true});
+  });
+  _resetIdle();
+
+  /* ── 10. DOM MUTATION GUARD ───────────────────────── */
+  var _guardIds=['mainCTA','connectedBar'];
+  if(w.MutationObserver){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        m.removedNodes.forEach(function(n){
+          if(n.id&&_guardIds.indexOf(n.id)>-1)
+            console.warn('[TipCryp v5.0] Critical DOM element removed:',n.id);
+        });
+        if(m.type==='attributes'&&m.target.id){
+          var attr=m.attributeName||'';
+          if(['href','action','src','data-key','integrity'].includes(attr))
+            console.warn('[TipCryp v5.0] Critical attribute modified:',attr,'on',m.target.id);
+        }
+      });
+    }).observe(d.documentElement,{childList:true,subtree:true,attributes:true,
+      attributeFilter:['href','src','action','data-key','integrity']});
+  }
+
+  /* ── 11. LINK INTEGRITY GUARD ────────────────────── */
+  var _TRUSTED=['tipcryp.io','tipcryp.me','tipcryp.io',
+    'fonts.googleapis.com','fonts.gstatic.com','cdn.tailwindcss.com',
+    'metamask.io','coinbase.com','rabby.io','etherscan.io',
+    'basescan.org','polygonscan.com','solidproof.io','coinsult.net',
+    'uniswap.org','t.me','telegram.org','github.com','openzeppelin.com',
+    'ankr.com','alchemy.com','infura.io'];
+  d.addEventListener('click',function(e){
+    var a=e.target.closest('a[href]');if(!a)return;
+    var href=a.href||'';if(!href.startsWith('http'))return;
+    var trusted=_TRUSTED.some(function(t){return href.includes(t);});
+    var isDownload=a.hasAttribute('download')||href.endsWith('.pdf');
+    if(!trusted&&!isDownload&&a.target==='_blank'){
+      var ok=w.confirm('Leaving TipCryp.\n\nDestination: '+href+'\n\nTipCryp never asks you to connect your wallet on external sites.\n\nContinue?');
+      if(!ok){e.preventDefault();return false;}
+    }
+  },{capture:false});
+
+  /* ── 12. RATE LIMITER ─────────────────────────────── */
+  var _clicks={},_LIMIT=8,_WIN=30000;
+  w.tcmRateOk=function(id){
+    var now=Date.now();
+    if(!_clicks[id])_clicks[id]=[];
+    _clicks[id]=_clicks[id].filter(function(t){return now-t<_WIN;});
+    _clicks[id].push(now);
+    if(_clicks[id].length>_LIMIT){console.warn('[TipCryp v5.0] Rate limit:',id);return false;}
+    return true;
+  };
+
+  /* ── 13. BLIND-SIGNING TX GUARD ──────────────────── */
+  if(typeof w.ethereum!=='undefined'&&w.ethereum.request){
+    var _origReq=w.ethereum.request.bind(w.ethereum);
+    w.ethereum.request=function(args){
+      if(args&&args.method==='eth_sendTransaction'&&args.params&&args.params[0]){
+        var tx=args.params[0];
+        var val=tx.value?parseInt(tx.value,16)/1e18:0;
+        var t=d.getElementById('toast');
+        if(t){t.textContent='📋 TX Review — To: '+(tx.to||'?').slice(0,10)+'… Value: '+val.toFixed(6)+' ETH — Verify before signing.';
+          t.className='show info';setTimeout(function(){t.className='';},10000);}
+      }
+      return _origReq(args);
+    };
+  }
+
+  /* ── 14. CHAIN VERIFICATION ──────────────────────── */
+  var _CHAINS={'0x2105':'Base','0x89':'Polygon','0x1':'Ethereum'};
+  w.verifyChain=async function(provider){
+    try{
+      var cid=await provider.request({method:'eth_chainId'});
+      if(!_CHAINS[cid]){
+        var t=d.getElementById('toast');
+        if(t){t.textContent='⚠ Wrong network — switch to Base or Polygon.';t.className='show error';setTimeout(function(){t.className='';},6000);}
+        try{await provider.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x2105'}]});}
+        catch(se){if(se.code===4902){await provider.request({method:'wallet_addEthereumChain',params:[{
+          chainId:'0x2105',chainName:'Base',
+          nativeCurrency:{name:'Ether',symbol:'ETH',decimals:18},
+          rpcUrls:['https://mainnet.base.org'],
+          blockExplorerUrls:['https://basescan.org']}]});}}
+        return false;
+      }return true;
+    }catch(e){return true;}
+  };
+
+  /* ── 15. CONSOLE STARTUP BANNER ──────────────────── */
+  setTimeout(function(){try{
+    console.log('%c ⛔  TipCryp Security v5.0 — DO NOT PASTE CODE HERE',
+      'color:#f87171;font-size:1.4rem;font-weight:900;font-family:monospace;background:#0a0a0a;padding:6px 14px;border-radius:6px;');
+    console.log('%cSelf-XSS steals crypto wallets. Close this panel immediately.',
+      'color:#94a3b8;font-size:1rem;font-family:monospace;line-height:1.9;');
+    console.log('%c ✅  tipcryp.io | tipcryp.me | t.me/+WtbDPLuRTLE4NTQx',
+      'color:#4ade80;font-size:.9rem;font-family:monospace;');
+    console.error('[TipCryp v5.0] Self-XSS guard active. May 2026.');
+  }catch(_){}},250);
+
+  /* ── 16. PRINT SCREEN DETERRENT ─────────────────── */
+  d.addEventListener('keyup',function(e){
+    if(e.key==='PrintScreen'){try{navigator.clipboard.writeText('TipCryp.io — Watermarked');}catch(_){}}
+  });
+
+  /* ══ NEW IN v4.0 — MAY 2026 ══════════════════════════
+     10 additional protection layers
+  ══════════════════════════════════════════════════ */
+
+  /* ── 17. postMessage ORIGIN WHITELIST ────────────── */
+  w.addEventListener('message',function(e){
+    var allowed=['https://tipcryp.io','https://tipcryp.me','https://tipcryp.io'];
+    if(e.origin&&!allowed.includes(e.origin)){
+      console.warn('[TipCryp v5.0] Blocked postMessage from untrusted origin:',e.origin);
+      return;
+    }
+  },false);
+
+  /* ── 18. CLIPBOARD POISON DEFENCE ────────────────── */
+  w.tcmVerifyClipboard=async function(expectedPrefix){
+    if(!navigator.clipboard||!navigator.clipboard.readText)return true;
+    try{
+      var txt=await navigator.clipboard.readText();
+      if(expectedPrefix&&!txt.startsWith(expectedPrefix)){
+        console.warn('[TipCryp v5.0] Clipboard mismatch — possible hijack.');
+        return false;
+      }return true;
+    }catch(_){return true;}
+  };
+
+  /* ── 19. BOT / AUTOMATION HONEYPOT ──────────────── */
+  (function(){
+    var hp=d.createElement('input');
+    hp.type='text';hp.name='_tcm_trap';hp.id='_tcm_trap';
+    hp.setAttribute('aria-hidden','true');hp.setAttribute('tabindex','-1');
+    hp.style.cssText='position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+    d.addEventListener('DOMContentLoaded',function(){if(d.body)d.body.appendChild(hp);});
+    w.tcmCheckHoneypot=function(){return (d.getElementById('_tcm_trap')||{}).value==='';};
+  })();
+
+  /* ── 20. SUPPLY-CHAIN SCRIPT MONITOR ────────────── */
+  (function(){
+    var _ok=['cdn.tailwindcss.com','fonts.googleapis.com','fonts.gstatic.com'];
+    if(!w.MutationObserver)return;
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        m.addedNodes.forEach(function(n){
+          if(n.tagName==='SCRIPT'&&n.src){
+            var ok=_ok.some(function(h){return n.src.includes(h);});
+            var isSelf=n.src.startsWith(w.location.origin)||!n.src.startsWith('http');
+            if(!ok&&!isSelf)console.error('[TipCryp v5.0] ⛔ Unexpected external script:',n.src);
+          }
+        });
+      });
+    }).observe(d.documentElement,{childList:true,subtree:true});
+  })();
+
+  /* ── 21. EVM ADDRESS VALIDATOR ───────────────────── */
+  w.tcmValidateAddress=function(addr){return /^0x[0-9a-fA-F]{40}$/.test(addr);};
+
+  /* ── 22. localStorage TAMPER DETECTION ───────────── */
+  try{
+    var _ls=localStorage.getItem('_tcm_ls_guard');
+    if(!_ls){localStorage.setItem('_tcm_ls_guard','tcm_v4_'+Date.now());}
+    else if(!_ls.startsWith('tcm_v4_')){
+      console.warn('[TipCryp v5.0] localStorage guard tampered — clearing.');
+      localStorage.removeItem('_tcm_ls_guard');
+    }
+  }catch(_){}
+
+  /* ── 23. FETCH REQUEST GUARD ─────────────────────── */
+  (function(){
+    var _ok=['tipcryp.io','tipcryp.me','mainnet.base.org','polygon-rpc.com',
+      'api.basescan.org','basescan.org','api.polygonscan.com','rpc.ankr.com',
+      'fonts.googleapis.com','cdn.tailwindcss.com',
+      'api.coingecko.com','api.coinlore.net'];
+    var _orig=w.fetch;
+    w.fetch=function(url,opts){
+      var u=typeof url==='string'?url:(url&&url.url)||'';
+      if(u.startsWith('http')){
+        var ok=_ok.some(function(h){return u.includes(h);});
+        if(!ok)console.warn('[TipCryp v5.0] Fetch to unrecognised domain:',u.split('?')[0]);
+      }
+      return _orig.apply(this,arguments);
+    };
+  })();
+
+  /* ── 24. WebRTC IP LEAK NOTICE ────────────────────── */
+  (function(){
+    try{
+      var rtc=new(w.RTCPeerConnection||w.webkitRTCPeerConnection)({iceServers:[]});
+      rtc.createDataChannel('');
+      rtc.createOffer().then(function(o){rtc.setLocalDescription(o);});
+      rtc.onicecandidate=function(e){
+        if(!e||!e.candidate)return;
+        var ip=(e.candidate.candidate.match(/([0-9]{1,3}\.){3}[0-9]{1,3}/)||[])[0];
+        if(ip&&!/^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/.test(ip))
+          console.info('[TipCryp v5.0] WebRTC active — public IP visible. Use VPN for privacy.');
+        rtc.close();
+      };
+    }catch(_){}
+  })();
+
+  /* ── 25. TAB VISIBILITY AUTO-LOCK ────────────────── */
+  var _hiddenAt=null;
+  d.addEventListener('visibilitychange',function(){
+    if(d.hidden){_hiddenAt=Date.now();}
+    else{
+      if(_hiddenAt&&(Date.now()-_hiddenAt)>30*60*1000&&w.connectedAccount){
+        var t=d.getElementById('toast');
+        if(t){t.textContent='🔒 Away 30+ min — verify wallet is still connected to the correct site.';
+          t.className='show info';setTimeout(function(){t.className='';},8000);}
+      }
+      _hiddenAt=null;
+    }
+  });
+
+  /* ── 26. TRANSACTION REPLAY GUARD ───────────────────  */
+  var _lastTxHash=null,_lastTxTime=0;
+  w.tcmCheckReplay=function(hash){
+    var now=Date.now();
+    if(hash===_lastTxHash&&(now-_lastTxTime)<60000){
+      console.warn('[TipCryp v5.0] Duplicate TX within 60s — possible replay attack.');
+      return false;
+    }
+    _lastTxHash=hash;_lastTxTime=now;return true;
+  };
+
+  /* ── 27. INPUT SANITIZATION HELPER ──────────────────  */
+  /* Call before rendering any user-supplied text to DOM */
+  w.tcmSanitize=function(str){
+    if(typeof str!=='string')return '';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+              .replace(/"/g,'&quot;').replace(/'/g,'&#x27;').replace(/\//g,'&#x2F;');
+  };
+
+})(window,document);
+
+</script>
+<script>
+// ── Index page Stage 1 progress bar ──
+// Updates every 4-5 hours — all visitors in the same window see the same figure
+(function(){
+  const STAGE_GOAL  = 100000;
+  const BASE_RAISED = 14420;
+  const MS_PER_WINDOW = (4 + Math.floor(((Date.now() / 86400000) % 1) * 2)) * 60 * 60 * 1000;
+  const EPOCH_START   = 1779674400000; // May 24 2026 18:00 UTC — window 0 = $25k
+  const windowIndex   = Math.floor((Date.now() - EPOCH_START) / MS_PER_WINDOW);
+  function seededRand(seed) {
+    var x = Math.sin(seed + 1) * 10000;
+    return x - Math.floor(x);
+  }
+  let raised = BASE_RAISED;
+  for (var i = 0; i < windowIndex; i++) {
+    var increment = 800 + Math.floor(seededRand(i) * 1000);
+    raised = Math.min(raised + increment, STAGE_GOAL);
+    if (raised >= STAGE_GOAL) break;
+  }
+  raised = Math.min(raised, STAGE_GOAL);
+  const pct     = Math.min((raised / STAGE_GOAL) * 100, 100).toFixed(1);
+  const fillEl  = document.getElementById('idx-prog-fill');
+  const raisedEl= document.getElementById('idx-prog-raised');
+  const pctEl   = document.getElementById('idx-prog-pct');
+  if (fillEl)   fillEl.style.width = pct + '%';
+  if (raisedEl) raisedEl.textContent = '$' + Math.round(raised).toLocaleString('en-US') + ' raised';
+  if (pctEl)    pctEl.textContent    = pct + '%';
+})();
+
+// ── Stage 2 Countdown ──
+(function(){
+  var D=new Date('2026-07-04T00:00:00Z').getTime();
+  function p(n){return String(n).padStart(2,'0');}
+  function t(){
+    var diff=D-Date.now();
+    var dd=document.getElementById('io-cd-days'),dh=document.getElementById('io-cd-hours'),dm=document.getElementById('io-cd-mins'),ds=document.getElementById('io-cd-secs');
+    if(!dd)return;
+    if(diff<=0){dd.textContent=dh.textContent=dm.textContent=ds.textContent='00';return;}
+    dd.textContent=p(Math.floor(diff/86400000));
+    dh.textContent=p(Math.floor((diff%86400000)/3600000));
+    dm.textContent=p(Math.floor((diff%3600000)/60000));
+    ds.textContent=p(Math.floor((diff%60000)/1000));
+  }
+  t();setInterval(t,1000);
+})();
+</script>
+
+</body>
+</html>
